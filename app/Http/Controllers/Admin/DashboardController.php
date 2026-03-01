@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Course;
+use App\Models\Enrollment;
+use App\Models\User;
+
+class DashboardController extends Controller
+{
+    public function __construct()
+    {
+        $this->middleware(['auth', 'admin']);
+    }
+
+    public function index()
+    {
+        $stats = [
+            'total_courses' => Course::count(),
+            'total_students' => User::where('role', 'user')->count(),
+            'total_enrollments' => Enrollment::count(),
+        ];
+
+        $recentCourses = Course::latest()->take(5)->get();
+        $recentEnrollments = Enrollment::with(['user', 'course'])->latest()->take(10)->get();
+
+        return view('admin.dashboard', compact('stats', 'recentCourses', 'recentEnrollments'));
+    }
+}
