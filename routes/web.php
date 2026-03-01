@@ -56,21 +56,24 @@ Route::middleware('auth')->group(function () {
     })->name('payment.checkout');
 });
 
-// ─ Admin Routes ──────────────────────────────────────────────────────────────
+// ─ Admin & Editor Routes ──────────────────────────────────────────────────
 
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin_or_editor'])->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
     // Admin Course CRUD
     Route::resource('courses', AdminCourseController::class);
 
+    // Admin Lesson CRUD (nested under course)
+    Route::resource('courses.lessons', AdminLessonController::class);
+});
+
+// ─ Admin Only Routes ────────────────────────────────────────────────────────
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     // Admin User CRUD
     Route::get('users/create', [AdminUserController::class, 'create'])->name('users.create');
     Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
     Route::resource('users', AdminUserController::class)->except(['show', 'create', 'store']);
     Route::put('users/{user}/restore', [AdminUserController::class, 'restore'])->name('users.restore')->withTrashed();
-
-    // Admin Lesson CRUD (nested under course)
-    Route::resource('courses.lessons', AdminLessonController::class);
 });

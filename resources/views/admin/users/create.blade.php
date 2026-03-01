@@ -29,6 +29,7 @@
                             @error('email') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
 
+                        @if(auth()->user()->isAdmin())
                         <div>
                             <label class="form-label" for="role">Sistem Rolü</label>
                             <select id="role" name="role" class="form-input" required>
@@ -39,6 +40,9 @@
                             @error('role') <p class="form-error">{{ $message }}</p> @enderror
                             <p class="mt-1 text-xs text-gray-500">Kullanıcının sisteme erişim seviyesini belirler.</p>
                         </div>
+                        @else
+                            <input type="hidden" name="role" value="user">
+                        @endif
 
                         <hr class="border-gray-200">
 

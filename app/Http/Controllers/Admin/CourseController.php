@@ -11,7 +11,7 @@ class CourseController extends Controller
 {
     public function __construct()
     {
-        $this->middleware(['auth', 'admin']);
+        // Middleware is now handled in routes/web.php
     }
 
     public function index()

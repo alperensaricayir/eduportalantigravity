@@ -56,6 +56,7 @@ class Kernel extends HttpKernel
 
         // ── Custom ────────────────────────────────────────────────────────────
         'admin' => \App\Http\Middleware\AdminMiddleware::class,
+        'admin_or_editor' => \App\Http\Middleware\AdminOrEditorMiddleware::class,
         'check.enrollment' => \App\Http\Middleware\CheckEnrollment::class,
     ];
 }

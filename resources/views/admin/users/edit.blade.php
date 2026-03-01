@@ -29,19 +29,23 @@
                             @error('email') <p class="form-error">{{ $message }}</p> @enderror
                         </div>
 
-                        <div>
-                            <label class="form-label" for="role">Sistem Rolü</label>
-                            <select id="role" name="role" class="form-input" required>
-                                <option value="user" {{ old('role', $user->role) === 'user' ? 'selected' : '' }}>Öğrenci
-                                </option>
-                                <option value="editor" {{ old('role', $user->role) === 'editor' ? 'selected' : '' }}>Editör
-                                </option>
-                                <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Yönetici
-                                </option>
-                            </select>
-                            @error('role') <p class="form-error">{{ $message }}</p> @enderror
-                            <p class="mt-1 text-xs text-gray-500">Kullanıcının sisteme erişim seviyesini belirler.</p>
-                        </div>
+                        @if(auth()->user()->isAdmin())
+                            <div>
+                                <label class="form-label" for="role">Sistem Rolü</label>
+                                <select id="role" name="role" class="form-input" required>
+                                    <option value="user" {{ old('role', $user->role) === 'user' ? 'selected' : '' }}>Öğrenci
+                                    </option>
+                                    <option value="editor" {{ old('role', $user->role) === 'editor' ? 'selected' : '' }}>Editör
+                                    </option>
+                                    <option value="admin" {{ old('role', $user->role) === 'admin' ? 'selected' : '' }}>Yönetici
+                                    </option>
+                                </select>
+                                @error('role') <p class="form-error">{{ $message }}</p> @enderror
+                                <p class="mt-1 text-xs text-gray-500">Kullanıcının sisteme erişim seviyesini belirler.</p>
+                            </div>
+                        @else
+                            <input type="hidden" name="role" value="{{ $user->role }}">
+                        @endif
 
                         <hr class="border-gray-200">
 
