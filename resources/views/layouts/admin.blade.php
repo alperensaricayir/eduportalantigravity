@@ -23,11 +23,11 @@
 <body class="h-full flex bg-gray-100 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors duration-200">
 
     {{-- ─── Sidebar ─── --}}
-    <div class="w-64 bg-gray-900 dark:bg-gray-950 border-r border-gray-700 text-white flex flex-col shrink-0">
-        <div class="px-4 py-4 border-b border-gray-700">
-            <a href="{{ route('admin.dashboard') }}" class="flex items-center">
-                <img src="/images/3s-logo.png" alt="3S Grup Logo"
-                    class="h-10 w-auto object-contain brightness-0 invert">
+    <div class="w-72 bg-gray-900 dark:bg-gray-950 border-r border-gray-700 text-white flex flex-col shrink-0">
+        <div class="px-2 py-3 border-b border-gray-700 flex justify-center">
+            <a href="{{ route('admin.dashboard') }}" class="flex items-center justify-center w-full">
+                <img src="/images/3sgrupENiyilogo.png" alt="3S Grup Logo"
+                    style="width:170px; height:auto; object-fit:contain; display:block;">
             </a>
         </div>
 
@@ -50,7 +50,7 @@
                 @endif
                 <a href="{{ $link['url'] }}"
                     class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition
-                                              {{ request()->routeIs($link['route_name'] . '*') ? 'bg-primary-600 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                                                      {{ request()->routeIs($link['route_name'] . '*') ? 'bg-primary-600 text-white' : 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
                     <svg class="h-5 w-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="{{ $link['icon'] }}" />
                     </svg>
