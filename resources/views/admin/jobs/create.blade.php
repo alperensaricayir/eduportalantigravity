@@ -35,6 +35,13 @@
                 </div>
 
                 <div>
+                    <label class="form-label" for="apply_link">Başvuru Linki (https://...)</label>
+                    <input id="apply_link" name="apply_link" type="url" class="form-input" value="{{ old('apply_link') }}" placeholder="Dış başvuru adresi">
+                    <p class="mt-1 text-xs text-gray-500">Kullanıcılar "Başvur" dediğinde bu link açılır. Boşsa hiçbir şey yapmaz.</p>
+                    @error('apply_link') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
                     <label class="flex items-center gap-3 cursor-pointer">
                         <input type="hidden" name="is_active" value="0">
                         <input id="is_active" name="is_active" type="checkbox" value="1"

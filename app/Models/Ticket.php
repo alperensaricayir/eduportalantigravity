@@ -14,6 +14,7 @@ class Ticket extends Model
         'user_id',
         'subject',
         'message',
+        'attachment',
         'status',
     ];
 
@@ -23,5 +24,13 @@ class Ticket extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<TicketReply>
+     */
+    public function replies()
+    {
+        return $this->hasMany(TicketReply::class);
     }
 }

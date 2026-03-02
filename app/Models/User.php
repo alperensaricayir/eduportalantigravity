@@ -107,4 +107,12 @@ class User extends Authenticatable
     {
         return $this->enrollments()->where('course_id', $courseId)->exists();
     }
+
+    /**
+     * User's support tickets.
+     */
+    public function tickets(): HasMany
+    {
+        return $this->hasMany(Ticket::class);
+    }
 }

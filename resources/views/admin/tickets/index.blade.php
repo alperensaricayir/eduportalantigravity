@@ -33,20 +33,25 @@
                     @forelse($tickets as $ticket)
                         <tr>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                                {{ $ticket->created_at->format('d.m.Y H:i') }}</td>
+                                {{ $ticket->created_at->format('d.m.Y H:i') }}
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                                {{ $ticket->user->name ?? 'Bilinmiyor' }}</td>
+                                {{ $ticket->user->name ?? 'Bilinmiyor' }}
+                            </td>
                             <td class="px-6 py-4 text-sm text-gray-900">{{ $ticket->subject }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                @if($ticket->status === 'open')
+                                @if($ticket->status === 'açık')
                                     <span
                                         class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Açık</span>
-                                @elseif($ticket->status === 'in_progress')
+                                @elseif($ticket->status === 'işlemde')
                                     <span
                                         class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">İşlemde</span>
-                                @else
+                                @elseif($ticket->status === 'kapalı')
                                     <span
                                         class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Çözüldü</span>
+                                @else
+                                    <span
+                                        class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">{{ $ticket->status }}</span>
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">

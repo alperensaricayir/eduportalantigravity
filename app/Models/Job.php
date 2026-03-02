@@ -14,6 +14,7 @@ class Job extends Model
         'company',
         'location',
         'description',
+        'apply_link',
         'is_active',
     ];
 

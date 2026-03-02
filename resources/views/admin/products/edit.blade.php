@@ -18,9 +18,17 @@
                 </div>
 
                 <div>
-                    <label class="form-label" for="price">Fiyat (₺) <span class="text-red-500">*</span></label>
-                    <input id="price" name="price" type="number" step="0.01" min="0" class="form-input" value="{{ old('price', $product->price) }}" required>
+                    <label class="form-label" for="price">Fiyat (₺)</label>
+                    <input id="price" name="price" type="number" step="0.01" min="0" class="form-input" value="{{ old('price', $product->price) }}">
+                    <p class="mt-1 text-xs text-gray-500">Opsiyonel. Boş bırakırsanız veya 0 girerseniz "Ücretsiz" görünür.</p>
                     @error('price') <p class="form-error">{{ $message }}</p> @enderror
+                </div>
+
+                <div>
+                    <label class="form-label" for="link">Satın Alma Linki</label>
+                    <input id="link" name="link" type="url" class="form-input" value="{{ old('link', $product->link) }}" placeholder="https://ornek.com">
+                    <p class="mt-1 text-xs text-gray-500">Opsiyonel. Kullanıcılar satın al dediğinde bu sayfaya yönlendirilir.</p>
+                    @error('link') <p class="form-error">{{ $message }}</p> @enderror
                 </div>
 
                 <div>

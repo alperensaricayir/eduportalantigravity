@@ -25,10 +25,15 @@ class ProductController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
+            'link' => 'nullable|url|max:255',
+            'price' => 'nullable|numeric|min:0',
             'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = 0;
+        }
 
         if ($request->hasFile('image')) {
             $validated['image_path'] = $request->file('image')->store('products', 'public');
@@ -51,10 +56,15 @@ class ProductController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'price' => 'required|numeric|min:0',
+            'link' => 'nullable|url|max:255',
+            'price' => 'nullable|numeric|min:0',
             'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
+
+        if (empty($validated['price'])) {
+            $validated['price'] = 0;
+        }
 
         if ($request->hasFile('image')) {
             if ($product->image_path) {

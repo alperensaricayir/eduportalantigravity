@@ -31,4 +31,23 @@ class TicketController extends Controller
 
         return redirect()->route('admin.tickets.index')->with('success', 'Bilet durumu güncellendi.');
     }
+
+    public function storeReply(Request $request, Ticket $ticket)
+    {
+        $validated = $request->validate([
+            'message' => 'required|string',
+        ]);
+
+        $ticket->replies()->create([
+            'user_id' => auth()->id(),
+            'message' => $validated['message'],
+        ]);
+
+        // Opsiyonel: Admin yanıt verdiğinde durumu otomatik "işlemde" yapabilir
+        if ($ticket->status === 'açık') {
+            $ticket->update(['status' => 'işlemde']);
+        }
+
+        return redirect()->back()->with('success', 'Yanıtınız başarıyla eklendi.');
+    }
 }

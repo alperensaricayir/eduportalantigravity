@@ -42,15 +42,23 @@
                                 </div>
                             </div>
                             <div class="ml-4 shrink-0">
-                                <button
-                                    class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                                    Başvur
-                                </button>
+                                @if($job->apply_link)
+                                    <a href="{{ $job->apply_link }}" target="_blank"
+                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-indigo-700 bg-indigo-100 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                                        Başvur
+                                    </a>
+                                @else
+                                    <a href="#" onclick="alert('Bu ilan için başvuru linki eklenmemiş.'); return false;"
+                                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-gray-500 bg-gray-100 hover:bg-gray-200 cursor-not-allowed">
+                                        Başvur
+                                    </a>
+                                @endif
                             </div>
                         </div>
                         @if($job->description)
                             <div class="mt-4 pt-4 border-t border-gray-100 text-sm text-gray-600 whitespace-pre-wrap">
-                                {{ $job->description }}</div>
+                                {{ $job->description }}
+                            </div>
                         @endif
                     </div>
                 @endforeach

@@ -20,11 +20,13 @@ class DashboardController extends Controller
             'total_courses' => Course::count(),
             'total_students' => User::where('role', 'user')->count(),
             'total_enrollments' => Enrollment::count(),
+            'total_tickets' => \App\Models\Ticket::count(),
         ];
 
         $recentCourses = Course::with('creator')->latest()->take(5)->get();
-        $recentEnrollments = Enrollment::with(['user', 'course'])->latest()->take(10)->get();
+        $recentEnrollments = Enrollment::with(['user', 'course'])->latest()->take(5)->get();
+        $recentTickets = \App\Models\Ticket::with('user')->latest()->take(5)->get();
 
-        return view('admin.dashboard', compact('stats', 'recentCourses', 'recentEnrollments'));
+        return view('admin.dashboard', compact('stats', 'recentCourses', 'recentEnrollments', 'recentTickets'));
     }
 }

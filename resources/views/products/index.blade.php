@@ -30,13 +30,23 @@
                             <h3 class="text-lg font-bold text-gray-900 truncate" title="{{ $product->name }}">{{ $product->name }}
                             </h3>
                             <p class="mt-1 flex-grow text-sm text-gray-500 line-clamp-2" title="{{ $product->description }}">
-                                {{ $product->description ?? 'Açıklama bulunmuyor.' }}</p>
+                                {{ $product->description ?? 'Açıklama bulunmuyor.' }}
+                            </p>
                             <div class="mt-4 flex items-center justify-between">
-                                <span
-                                    class="text-xl font-bold text-primary-600">₺{{ number_format($product->price, 2, ',', '.') }}</span>
-                                <button
-                                    class="px-3 py-1 bg-primary-600 text-white text-sm font-semibold rounded hover:bg-primary-700 transition">Satın
-                                    Al</button>
+                                @if($product->price > 0)
+                                    <span
+                                        class="text-xl font-bold text-primary-600">₺{{ number_format($product->price, 2, ',', '.') }}</span>
+                                    <a href="mailto:alperen.saricayir@3sgrup.com.tr?subject={{ urlencode($product->name . ' Satın Alma Talebi') }}"
+                                        class="px-3 py-1 bg-primary-600 text-white text-sm font-semibold rounded hover:bg-primary-700 transition inline-block text-center">
+                                        Satın Al
+                                    </a>
+                                @else
+                                    <span class="text-xl font-bold text-green-600">Ücretsiz</span>
+                                    <a href="{{ $product->link ?? '#' }}" @if($product->link) target="_blank" @endif
+                                        class="px-3 py-1 bg-green-600 text-white text-sm font-semibold rounded hover:bg-green-700 transition inline-block text-center">
+                                        İncele
+                                    </a>
+                                @endif
                             </div>
                         </div>
                     </div>

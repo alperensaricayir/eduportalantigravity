@@ -26,6 +26,7 @@ class JobController extends Controller
             'company' => 'required|string|max:255',
             'location' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'apply_link' => 'nullable|url|max:255',
             'is_active' => 'boolean',
         ]);
 
@@ -48,6 +49,7 @@ class JobController extends Controller
             'company' => 'required|string|max:255',
             'location' => 'required|string|max:255',
             'description' => 'nullable|string',
+            'apply_link' => 'nullable|url|max:255',
             'is_active' => 'boolean',
         ]);
 
