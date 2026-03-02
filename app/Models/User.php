@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -67,7 +69,7 @@ class User extends Authenticatable
     /**
      * Courses created by this admin user.
      */
-    public function courses()
+    public function courses(): HasMany
     {
         return $this->hasMany(Course::class);
     }
@@ -75,7 +77,7 @@ class User extends Authenticatable
     /**
      * Enrollments for this user.
      */
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }
@@ -83,7 +85,7 @@ class User extends Authenticatable
     /**
      * Courses the user is enrolled in (via pivot).
      */
-    public function enrolledCourses()
+    public function enrolledCourses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'enrollments')
             ->withTimestamps()
@@ -93,7 +95,7 @@ class User extends Authenticatable
     /**
      * Lesson progress records.
      */
-    public function lessonProgress()
+    public function lessonProgress(): HasMany
     {
         return $this->hasMany(UserLessonProgress::class);
     }

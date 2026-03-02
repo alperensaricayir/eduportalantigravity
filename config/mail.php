@@ -25,8 +25,8 @@ return [
     ],
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'hello@egitimportalim.com'),
-        'name' => env('MAIL_FROM_NAME', 'EgitimPortalim'),
+        'address' => env('MAIL_FROM_ADDRESS', 'hello@3sportal.com'),
+        'name' => env('MAIL_FROM_NAME', '3SPORTAL'),
     ],
 
     'markdown' => [

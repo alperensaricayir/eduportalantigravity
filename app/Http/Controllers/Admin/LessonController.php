@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Lesson;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class LessonController extends Controller
 {
@@ -39,7 +40,9 @@ class LessonController extends Controller
 
         $validated['course_id'] = $course->id;
 
-        Lesson::create($validated);
+        DB::transaction(function () use ($validated) {
+            Lesson::create($validated);
+        }, 5);
 
         return redirect()
             ->route('admin.courses.lessons.index', $course)
@@ -60,7 +63,9 @@ class LessonController extends Controller
             'order' => 'required|integer|min:0',
         ]);
 
-        $lesson->update($validated);
+        DB::transaction(function () use ($lesson, $validated) {
+            $lesson->update($validated);
+        }, 5);
 
         return redirect()
             ->route('admin.courses.lessons.index', $course)
@@ -69,7 +74,9 @@ class LessonController extends Controller
 
     public function destroy(Course $course, Lesson $lesson)
     {
-        $lesson->delete();
+        DB::transaction(function () use ($lesson) {
+            $lesson->delete();
+        }, 5);
 
         return redirect()
             ->route('admin.courses.lessons.index', $course)

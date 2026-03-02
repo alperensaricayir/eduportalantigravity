@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -30,9 +31,11 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        $user = Auth::user();
-        $user->last_login_at = now();
-        $user->save();
+        DB::transaction(function () {
+            $user = Auth::user();
+            $user->last_login_at = now();
+            $user->save();
+        }, 5);
 
         // Redirect admins to admin dashboard, others to my courses
         if (Auth::user()->isAdmin()) {

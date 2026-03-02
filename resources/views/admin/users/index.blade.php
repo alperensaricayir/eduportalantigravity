@@ -119,18 +119,20 @@
                                         class="text-primary-600 hover:underline">Düzenle</a>
 
                                     @if($user->trashed())
-                                        <form method="POST" action="{{ route('admin.users.restore', $user) }}" class="inline-block"
-                                            onsubmit="return confirm('Bu kullanıcıyı geri getirmek istediğinize emin misiniz?');">
+                                        <form id="restore-user-{{ $user->id }}" method="POST"
+                                            action="{{ route('admin.users.restore', $user) }}" style="display:none;">
                                             @csrf @method('PUT')
-                                            <button type="submit" class="text-green-600 hover:underline">Geri Getir</button>
                                         </form>
+                                        <button type="button" onclick="restoreUser({{ $user->id }})"
+                                            class="text-green-600 hover:underline">Geri Getir</button>
                                     @else
                                         @if(auth()->id() !== $user->id)
-                                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" class="inline-block"
-                                                onsubmit="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz? Kullanıcı çöp kutusuna taşınacaktır.');">
+                                            <form id="delete-user-{{ $user->id }}" method="POST"
+                                                action="{{ route('admin.users.destroy', $user) }}" style="display:none;">
                                                 @csrf @method('DELETE')
-                                                <button type="submit" class="text-red-600 hover:underline">Sil</button>
                                             </form>
+                                            <button type="button" onclick="deleteUser({{ $user->id }})"
+                                                class="text-red-600 hover:underline">Sil</button>
                                         @endif
                                     @endif
                                 </td>
@@ -154,4 +156,17 @@
         </div>
 
     </div>
+
+    <script>
+        function deleteUser(id) {
+            if (confirm('Bu kullanıcıyı silmek istediğinize emin misiniz? Kullanıcı çöp kutusuna taşınacaktır.')) {
+                document.getElementById('delete-user-' + id).submit();
+            }
+        }
+        function restoreUser(id) {
+            if (confirm('Bu kullanıcıyı geri getirmek istediğinize emin misiniz?')) {
+                document.getElementById('restore-user-' + id).submit();
+            }
+        }
+    </script>
 @endsection

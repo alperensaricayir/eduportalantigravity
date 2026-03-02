@@ -4,6 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Course extends Model
 {
@@ -28,7 +31,7 @@ class Course extends Model
     /**
      * The admin who created this course.
      */
-    public function creator()
+    public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
@@ -36,7 +39,7 @@ class Course extends Model
     /**
      * All lessons belonging to this course, ordered by their position.
      */
-    public function lessons()
+    public function lessons(): HasMany
     {
         return $this->hasMany(Lesson::class)->orderBy('order');
     }
@@ -44,7 +47,7 @@ class Course extends Model
     /**
      * All enrollments for this course.
      */
-    public function enrollments()
+    public function enrollments(): HasMany
     {
         return $this->hasMany(Enrollment::class);
     }
@@ -52,7 +55,7 @@ class Course extends Model
     /**
      * Users enrolled in this course (via pivot).
      */
-    public function students()
+    public function students(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'enrollments')
             ->withTimestamps()

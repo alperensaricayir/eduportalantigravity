@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 
@@ -84,12 +85,14 @@ class UserController extends Controller
             return back()->with('error', 'Sadece yöneticiler yeni bir yönetici hesabı oluşturabilir.')->withInput();
         }
 
-        User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'role' => $validated['role'],
-            'password' => Hash::make($validated['password']),
-        ]);
+        DB::transaction(function () use ($validated) {
+            User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'role' => $validated['role'],
+                'password' => Hash::make($validated['password']),
+            ]);
+        }, 5);
 
         return redirect()->route('admin.users.index')->with('success', 'Yeni kullanıcı başarıyla oluşturuldu.');
     }
@@ -139,7 +142,9 @@ class UserController extends Controller
             $user->password = Hash::make($validated['password']);
         }
 
-        $user->save();
+        DB::transaction(function () use ($user) {
+            $user->save();
+        }, 5);
 
         return redirect()->route('admin.users.index')->with('success', 'Kullanıcı bilgileri başarıyla güncellendi.');
     }
@@ -164,7 +169,9 @@ class UserController extends Controller
             }
         }
 
-        $user->delete(); // Soft delete
+        DB::transaction(function () use ($user) {
+            $user->delete(); // Soft delete
+        }, 5);
 
         return back()->with('success', 'Kullanıcı başarıyla silindi (çöp kutusuna taşındı).');
     }
@@ -176,7 +183,9 @@ class UserController extends Controller
     {
         $user = User::withTrashed()->findOrFail($id);
 
-        $user->restore();
+        DB::transaction(function () use ($user) {
+            $user->restore();
+        }, 5);
 
         return back()->with('success', 'Kullanıcı başarıyla geri getirildi.');
     }

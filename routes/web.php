@@ -8,6 +8,13 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\CourseController as AdminCourseController;
 use App\Http\Controllers\Admin\LessonController as AdminLessonController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\MemberController;
+use App\Http\Controllers\SupportPageController;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\TicketController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -23,6 +30,12 @@ Route::get('/', function () {
 
 Route::get('/courses', [CourseController::class, 'index'])->name('courses.index');
 Route::get('/courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+
+// Public Pages
+Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+Route::get('/members', [MemberController::class, 'index'])->name('members.index');
+Route::get('/support', [SupportPageController::class, 'index'])->name('support.index');
+Route::get('/jobs', [JobController::class, 'index'])->name('jobs.index');
 
 // ─ Auth Routes (Breeze) ─────────────────────────────────────────────────────
 require __DIR__ . '/auth.php';
@@ -54,6 +67,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/payment/{course}/checkout', function (\App\Models\Course $course) {
         return view('payment.checkout', compact('course'));
     })->name('payment.checkout');
+
+    // Tickets
+    Route::get('/tickets', [TicketController::class, 'index'])->name('tickets.index');
+    Route::get('/tickets/create', [TicketController::class, 'create'])->name('tickets.create');
+    Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
+
+    // Notifications
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+
+    // Profile
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 // ─ Admin & Editor Routes ──────────────────────────────────────────────────
@@ -76,4 +102,14 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::post('users', [AdminUserController::class, 'store'])->name('users.store');
     Route::resource('users', AdminUserController::class)->except(['show', 'create', 'store']);
     Route::put('users/{user}/restore', [AdminUserController::class, 'restore'])->name('users.restore')->withTrashed();
+
+    // Admin Modules (Phase 16)
+    Route::resource('products', \App\Http\Controllers\Admin\ProductController::class)->except(['show']);
+    Route::resource('jobs', \App\Http\Controllers\Admin\JobController::class)->except(['show']);
+    Route::resource('announcements', \App\Http\Controllers\Admin\AnnouncementController::class)->except(['show']);
+
+    // Tickets (Only update status and view/list, no create/destroy for Admin)
+    Route::get('tickets', [\App\Http\Controllers\Admin\TicketController::class, 'index'])->name('tickets.index');
+    Route::get('tickets/{ticket}', [\App\Http\Controllers\Admin\TicketController::class, 'show'])->name('tickets.show');
+    Route::put('tickets/{ticket}', [\App\Http\Controllers\Admin\TicketController::class, 'update'])->name('tickets.update');
 });

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Lesson extends Model
 {
@@ -26,7 +28,7 @@ class Lesson extends Model
     /**
      * The course this lesson belongs to.
      */
-    public function course()
+    public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
     }
@@ -34,7 +36,7 @@ class Lesson extends Model
     /**
      * Progress records for this lesson.
      */
-    public function progress()
+    public function progress(): HasMany
     {
         return $this->hasMany(UserLessonProgress::class);
     }

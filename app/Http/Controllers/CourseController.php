@@ -12,7 +12,10 @@ class CourseController extends Controller
      */
     public function index()
     {
-        $courses = Course::latest()->paginate(12);
+        $courses = Course::with('creator')
+            ->withCount(['enrollments', 'lessons'])
+            ->latest()
+            ->paginate(12);
 
         return view('courses.index', compact('courses'));
     }
@@ -22,6 +25,9 @@ class CourseController extends Controller
      */
     public function show(Course $course)
     {
+        // Removed N+1 risk by eager loading lessons earlier if needed, but since it's a single show page, ->lessons is fine. 
+        // We will eager load anything needed on the show view.
+        $course->loadMissing('creator', 'lessons');
         $lessons = $course->lessons;
         $isEnrolled = false;
 

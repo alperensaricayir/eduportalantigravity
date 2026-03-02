@@ -22,7 +22,7 @@ class DashboardController extends Controller
             'total_enrollments' => Enrollment::count(),
         ];
 
-        $recentCourses = Course::latest()->take(5)->get();
+        $recentCourses = Course::with('creator')->latest()->take(5)->get();
         $recentEnrollments = Enrollment::with(['user', 'course'])->latest()->take(10)->get();
 
         return view('admin.dashboard', compact('stats', 'recentCourses', 'recentEnrollments'));

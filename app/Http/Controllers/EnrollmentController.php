@@ -47,12 +47,14 @@ class EnrollmentController extends Controller
                 ->with('info', 'Ödeme sayfasına yönlendiriliyorsunuz...');
         }
 
-        Enrollment::create([
-            'user_id' => $user->id,
-            'course_id' => $course->id,
-            'payment_status' => 'free',
-            'enrolled_at' => now(),
-        ]);
+        DB::transaction(function () use ($user, $course) {
+            Enrollment::create([
+                'user_id' => $user->id,
+                'course_id' => $course->id,
+                'payment_status' => 'free',
+                'enrolled_at' => now(),
+            ]);
+        }, 5);
 
         return redirect()
             ->route('courses.show', $course)

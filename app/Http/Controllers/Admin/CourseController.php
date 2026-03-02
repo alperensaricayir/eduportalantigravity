@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
 
 class CourseController extends Controller
 {
@@ -59,7 +60,9 @@ class CourseController extends Controller
             }
         }
 
-        Course::create($validated);
+        DB::transaction(function () use ($validated) {
+            Course::create($validated);
+        }, 5);
 
         return redirect()
             ->route('admin.courses.index')
@@ -108,7 +111,9 @@ class CourseController extends Controller
             }
         }
 
-        $course->update($validated);
+        DB::transaction(function () use ($course, $validated) {
+            $course->update($validated);
+        }, 5);
 
         return redirect()
             ->route('admin.courses.index')
@@ -121,7 +126,9 @@ class CourseController extends Controller
             Storage::disk('public')->delete($course->thumbnail);
         }
 
-        $course->delete();
+        DB::transaction(function () use ($course) {
+            $course->delete();
+        }, 5);
 
         return redirect()
             ->route('admin.courses.index')
